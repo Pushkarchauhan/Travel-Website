@@ -1,0 +1,269 @@
+/* Navbar wrapper */
+html,
+body {
+    height: 100%;
+}
+
+
+.container {
+    flex: 1;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.navbar {
+    background: rgba(10, 25, 50, 0.85) !important;
+    backdrop-filter: blur(16px);
+    padding: 0.8rem 0rem !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    font-family: "Poppins", sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+/* Brand / Logo on extreme left */
+.navbar-brand {
+    color: #df3e3e !important;
+    font-weight: 1000;
+    font-size: 20rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.4s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.08);
+    text-shadow: 0 0 10px #0e0b01, 0 0 16px #000000;
+}
+
+/* Nav links styling */
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    margin-left: auto;
+}
+
+.navbar-nav .nav-link {
+    color: #f8f8f8 !important;
+    font-weight: 600;
+    position: relative;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+/* Animated underline + glow */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    left: 0;
+    bottom: -6px;
+    background: linear-gradient(135deg, #ffdd57, #ff7e5f);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffdd57 !important;
+    text-shadow: 0 0 6px #ffdd57, 0 0 12px #ff7e5f;
+}
+
+/* Add New Listing button on right */
+.navbar-nav .nav-link:last-child {
+    background: #ff385c;
+    padding: 6px 18px;
+    border-radius: 25px;
+    color: #fff !important;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:last-child:hover {
+    background: linear-gradient(135deg, #ff385c, #ff7e5f);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(232, 45, 80, 0.5);
+}
+
+/* Toggler (hamburger) */
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/ %3E%3C/svg%3E");
+}
+
+/* Collapse menu (mobile) */
+.navbar-collapse {
+    backdrop-filter: blur(16px);
+    background: rgba(10, 25, 50, 0.9);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .navbar-nav {
+        flex-direction: column;
+        gap: 1rem;
+        margin-left: 0;
+    }
+
+    .navbar-nav .nav-link:last-child {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Footer Styling */
+.footer {
+    background: rgba(10, 25, 50, 0.9);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8f8f8;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.35);
+    position: relative;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer-logo {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #ff385c;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-logo:hover {
+    color: #ffdd57;
+    text-shadow: 0 0 6px #ffdd57, 0 0 12px #ff7e5f;
+}
+
+.footer-links a {
+    color: #f8f8f8;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background: linear-gradient(135deg, #ffdd57, #ff7e5f);
+    transition: width 0.4s ease;
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.footer-links a:hover {
+    color: #ffdd57;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.navbar-nav .nav-link i,
+.navbar-brand i {
+    margin-right: 6px;
+    font-size: 1.1rem;
+}
+
+/* Card container */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Card image (fixed height + cover) */
+.card-img-top {
+    height: 220px;
+    /* uniform height */
+    object-fit: cover;
+    /* crop image nicely */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Card body */
+.card-body {
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Title */
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0d1b2a;
+    margin-bottom: 0.5rem;
+}
+
+/* Price */
+.card-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 1rem;
+}
+
+/* Button styling */
+.card .btn {
+    background: #ff385c;
+    border: none;
+    border-radius: 25px;
+    padding: 6px 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.card .btn:hover {
+    background: linear-gradient(135deg, #ff385c, #ff7e5f);
+    box-shadow: 0 6px 18px rgba(232, 45, 80, 0.5);
+    transform: translateY(-2px);
+}
+
+
+
+
+
+

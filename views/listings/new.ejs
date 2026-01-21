@@ -1,0 +1,66 @@
+<% layout("/layouts/boilerplate") %>
+
+  <body class="bg-gradient" style="min-height:100vh;">
+    <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+
+      <!-- Form Card -->
+      <div class="card shadow-lg p-4 rounded-3 border-0"
+        style="max-width: 600px; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); width: 1000px; ;">
+
+        <!-- Heading -->
+        <h3 class="text-center mb-4 fw-bold text-dark">Create a New Listing</h3>
+
+        <form method="post" action="/listings" novalidate  class="needs-validation">
+
+          <!-- Title -->
+          <div class="form-floating mb-3">
+            <input type="text" name="listing[title]" class="form-control" id="title" placeholder="Enter title" required>
+            <label for="title">Title</label>
+          </div>
+
+          <!-- Description -->
+          <div class="form-floating mb-3">
+            <textarea name="listing[description]" required class="form-control" placeholder="Enter description"
+              id="description" style="height:100px;"></textarea>
+            <label for="description">Description</label>
+          </div>
+
+          <!-- Image URL -->
+          <div class="form-floating mb-3">
+            <input type="text" name="listing[image]" class="form-control" id="image" placeholder="Enter image URL/Link">
+            <label for="image">Image URL</label>
+          </div>
+
+          <!-- Price -->
+          <div class="form-floating mb-3">
+            <input type="text" name="listing[price]" required class="form-control" id="price"
+              placeholder="Enter price">
+            <label for="price">Price</label>
+          </div>
+
+          <!-- Country -->
+          <div class="form-floating mb-3">
+            <input type="text" name="listing[country]" required class="form-control" id="country"
+              placeholder="Enter country">
+            <label for="country">Country</label>
+          </div>
+
+          <!-- Location -->
+          <div class="form-floating mb-4">
+            <input type="text" name="listing[location]" required class="form-control" id="location"
+              placeholder="Enter location">
+            <label for="location">Location</label>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <button type="submit" required class="btn btn-primary btn-lg fw-bold shadow-sm"
+              style="background: linear-gradient(135deg, #ff385c, #ff7e5f); transition: all 0.3s;">
+              Add Listing
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </body>

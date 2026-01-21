@@ -1,0 +1,70 @@
+<style>
+  .flash-container {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .flash-message {
+    min-width: 320px;
+    max-width: 500px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeDownUp 4s ease forwards;
+  }
+
+  .flash-success {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+  }
+
+  .flash-error {
+    background: linear-gradient(135deg, #ff5858, #f09819);
+  }
+
+  @keyframes fadeDownUp {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+
+    10%,
+    85% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  }
+</style>
+
+<div class="flash-container">
+  <% if (success && success.length> 0) { %>
+    <div class="flash-message flash-success">
+      <%= success %>
+    </div>
+    <% } %>
+
+
+
+      <% if (error && error.length> 0) { %>
+        <div class="flash-message flash-error">
+          <%= error %>
+        </div>
+        <% } %>
+</div>

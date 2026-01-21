@@ -1,0 +1,73 @@
+const mongoose = require("mongoose");
+const express = require("express");
+const path = require("path");
+const methodOverride = require("method-override");
+const ejsMate = require("ejs-mate");
+const ExpressError = require("./utils/ExpressError.js");
+const app = express();
+const flash = require("connect-flash");
+app.engine("ejs", ejsMate);
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
+app.use(express.static(path.join(__dirname, "/public")));
+const mongo_Url = "mongodb://127.0.0.1:27017/wanderlust";
+const session = require("express-session");
+require('dotenv').config();
+const PORT = process.env.PORT || 8080;
+const DATABASE_URL = process.env.DATABASE_URL;
+
+const sessionOption = {
+  secret: "mysuperscretcode",
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true,
+  },
+};
+
+app.use(session(sessionOption));
+app.use(flash());
+
+main()
+  .then(() => console.log("Connection successful"))
+  .catch(console.error);
+async function main() {
+  await mongoose.connect(DATABASE_URL);
+}
+app.use((req, res, next) => {
+  res.locals.success = req.flash("success");
+  res.locals.error = req.flash("error");
+  next();
+});
+
+//  Home page route
+app.get("/", (req, res) => {
+  res.render("listings/home.ejs");
+});
+
+//About Page
+
+app.get("/about", (req, res) => {
+  res.render("listings/about.ejs");
+});
+
+const reviews = require("./routes/review.js");
+app.use("/listings/:id/reviews", reviews);
+
+const listings = require("./routes/listing.js");
+app.use("/listings", listings);
+
+app.use((req, res, next) => {
+  next(new ExpressError(404, "Page Not Found !"));
+});
+
+app.use((err, req, res, next) => {
+  let { statusCode = 404, message = "Something Error Occured" } = err;
+  res.status(statusCode).render("error.ejs", { message });
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

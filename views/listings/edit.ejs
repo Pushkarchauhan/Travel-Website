@@ -1,0 +1,55 @@
+<%- layout("layouts/boilerplate") %>
+
+<body>
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-header text-center bg-gradient text-white rounded-top-4" style="background: linear-gradient(135deg, #ff385c, #ff7e5f);">
+          </div>
+          
+          <div class="card-body p-5">
+            <h2 style="font-size: 2rem; margin-bottom: 35px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;"font-awesome>EDIT YOUR LIST</h2>
+            <form method="post" action="/listings/<%= listing._id %>?_method=PUT">
+              <div class="mb-4">
+                <label for="title" class="form-label fw-bold">Title</label>
+                <input type="text" class="form-control form-control-lg" id="title" name="listing[title]" value="<%= listing.title %>" />
+              </div>
+
+              <div class="mb-4">
+                <label for="description" class="form-label fw-bold">Description</label>
+                <textarea class="form-control form-control-lg" id="description" rows="4" name="listing[description]"><%= listing.description %></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label for="image" class="form-label fw-bold">Image URL</label>
+                <input type="text" class="form-control form-control-lg" id="image" name="listing[image.url]" value="<%= listing.image.url %>" />
+              </div>
+
+              <div class="mb-4 row">
+                <div class="col-md-6">
+                  <label for="price" class="form-label fw-bold">Price</label>
+                  <input type="number" class="form-control form-control-lg" id="price" name="listing[price]" value="<%= listing.price %>" />
+                </div>
+                <div class="col-md-6">
+                  <label for="country" class="form-label fw-bold">Country</label>
+                  <input type="text" class="form-control form-control-lg" id="country" name="listing[country]" value="<%= listing.country %>" />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="location" class="form-label fw-bold">Location</label>
+                <input type="text" class="form-control form-control-lg" id="location" name="listing[location]" value="<%= listing.location %>" />
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-gradient btn-lg text-white fw-bold">Edit Listing</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
