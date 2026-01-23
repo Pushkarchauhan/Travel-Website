@@ -1,0 +1,56 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body class="bg-gradient" style="min-height:100vh;">
+        <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+
+            <!-- Signup Card -->
+            <div class="card shadow-lg p-4 rounded-3 border-0"
+                style="max-width: 600px; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); width: 1000px;">
+
+                <!-- Heading -->
+                <h3 class="text-center mb-4 fw-bold text-dark">Create Your Account</h3>
+
+                <form method="post" action="/signup"  class="needs-validation">
+
+                    <!-- Username -->
+                    <div class="form-floating mb-3">
+                        <input type="text" name="user[username]" class="form-control" id="username"
+                            placeholder="Enter username" required>
+                        <label for="username">Username</label>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-floating mb-3">
+                        <input type="email" name="user[email]" class="form-control" id="email" placeholder="Enter email"
+                            required>
+                        <label for="email">Email Address</label>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-floating mb-3">
+                        <input type="password" name="user[password]" class="form-control" id="password"
+                            placeholder="Enter password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    
+
+                    <!-- Signup Button -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm"
+                            style="background: linear-gradient(135deg, #ff385c, #ff7e5f); transition: all 0.3s;">
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <!-- Login Link -->
+                    <p class="text-center mt-3 mb-0">
+                        Already have an account?
+                        <a href="/login" class="fw-bold text-decoration-none" style="color:#ff385c;">
+                            Login
+                        </a>
+                    </p>
+
+                </form>
+            </div>
+        </div>
+    </body>

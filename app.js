@@ -12,11 +12,16 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "/public")));
-const mongo_Url = "mongodb://127.0.0.1:27017/wanderlust";
 const session = require("express-session");
+const passport = require('passport');
+const localStrategy = require('passport-local');
+const User = require('./models/user.js');
+
 require('dotenv').config();
 const PORT = process.env.PORT || 8080;
 const DATABASE_URL = process.env.DATABASE_URL;
+const userRouter = require("./routes/user.js");
+
 
 const sessionOption = {
   secret: "mysuperscretcode",
@@ -31,6 +36,13 @@ const sessionOption = {
 
 app.use(session(sessionOption));
 app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new localStrategy(User.authenticate()));
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 main()
   .then(() => console.log("Connection successful"))
@@ -49,17 +61,29 @@ app.get("/", (req, res) => {
   res.render("listings/home.ejs");
 });
 
+app.use("/", userRouter);
+
 //About Page
 
 app.get("/about", (req, res) => {
   res.render("listings/about.ejs");
 });
 
-const reviews = require("./routes/review.js");
-app.use("/listings/:id/reviews", reviews);
+app.get("/registerUser",async(req,res) =>{
+  let fakeUser = new User({
+    email: "student@gmail.com",
+    username: "delta-student",
+  });
+  let newUser = await User.register(fakeUser, "Hello World");
+  res.send(newUser);
+})
 
-const listings = require("./routes/listing.js");
-app.use("/listings", listings);
+
+const reviewRouter = require("./routes/review.js");
+app.use("/listings/:id/reviews", reviewRouter);
+
+const listingRouter = require("./routes/listing.js");
+app.use("/listings", listingRouter);
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found !"));
