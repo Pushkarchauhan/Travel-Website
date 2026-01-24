@@ -1,23 +1,32 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light st sticky-top" >
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i>WanderLust</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+    <a class="navbar-brand" href="/">
+      <i class="fa-solid fa-compass"></i> WanderLust
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link " href="/">Home</a>
+      <div class="navbar-nav ms-auto">
+
+        <a class="nav-link" href="/">Home</a>
         <a class="nav-link" href="/listings/new">Add new Listing</a>
+
+        <% if (!currUser) { %>
+          <!-- Login & Signup -->
+          <a class="nav-link" href="/login">Login</a>
+          <a class="nav-link ms-2 px-3" href="/signup" style="border-radius:20px;">
+            Sign Up
+          </a>
+          <% } else { %>
+            <!-- Logout -->
+            <a class="nav-link text-danger" href="/logout">Logout</a>
+            <% } %>
 
       </div>
     </div>
   </div>
 </nav>
+

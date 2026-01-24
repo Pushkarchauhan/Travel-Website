@@ -4,6 +4,7 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const { listingSchema } = require("../schema.js");
 const ExpressError = require("../utils/ExpressError.js");
 const Listing = require("../models/listing.js");
+const { isLoggedIn } = require("../middleware.js");
 
 // Validate middleware
 const validateListing = (req, res, next) => {
@@ -26,13 +27,13 @@ router.get(
 );
 
 //  New listing form
-router.get("/new", (req, res) => {
+router.get("/new", isLoggedIn, (req, res) => {
   res.render("listings/new.ejs");
 });
 
 //  Create listing
 router.post(
-  "/",
+  "/",isLoggedIn,
   validateListing,
   wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
@@ -66,11 +67,11 @@ router.get(
 
 //Update Route
 router.put(
-  "/:id",
+  "/:id", isLoggedIn,
   wrapAsync(async (req, res) => {
     const { id } = req.params;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
-        req.flash("success", "List Edited!");
+    req.flash("success", "List Edited!");
 
     res.redirect("/listings");
   })
@@ -78,7 +79,7 @@ router.put(
 
 //DElete Route
 router.delete(
-  "/:id",
+  "/:id", isLoggedIn,
   wrapAsync(async (req, res) => {
     const { id } = req.params;
     await Listing.findByIdAndDelete(id);

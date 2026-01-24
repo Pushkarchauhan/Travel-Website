@@ -53,6 +53,7 @@ async function main() {
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
+  res.locals.currUser = req.user;
   next();
 });
 
@@ -69,14 +70,14 @@ app.get("/about", (req, res) => {
   res.render("listings/about.ejs");
 });
 
-app.get("/registerUser",async(req,res) =>{
-  let fakeUser = new User({
-    email: "student@gmail.com",
-    username: "delta-student",
-  });
-  let newUser = await User.register(fakeUser, "Hello World");
-  res.send(newUser);
-})
+// app.get("/registerUser",async(req,res) =>{
+//   let fakeUser = new User({
+//     email: "student@gmail.com",
+//     username: "delta-student",
+//   });
+//   let newUser = await User.register(fakeUser, "Hello World");
+//   res.send(newUser);
+// })
 
 
 const reviewRouter = require("./routes/review.js");
