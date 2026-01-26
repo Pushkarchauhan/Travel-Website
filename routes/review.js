@@ -5,6 +5,7 @@ const Listing = require("../models/listing.js");
 const { listingSchema, reviewSchema } = require('../schema.js');
 const ExpressError = require('../utils/ExpressError.js');
 const wrapAsync = require("../utils/wrapAsync.js");
+const { isLoggedIn, isReviewOwner } = require('../middleware.js');
 
 
 
@@ -19,11 +20,12 @@ const validateReview = (req, res, next) => {
 }
 
 router.post(
-    "/", validateReview,
+    "/", isLoggedIn, validateReview,
     wrapAsync(async (req, res) => {
         let listing = await Listing.findById(req.params.id);
-       let { id } = req.params; 
+        let { id } = req.params;
         let newReview = new Reviews(req.body.review);
+        newReview.author = req.user._id;
         listing.reviews.push(newReview);
         await newReview.save();
         await listing.save();
@@ -31,9 +33,9 @@ router.post(
         res.redirect(`/listings/${id}`);
     })
 );
- 
+
 router.delete(
-    "/:reviewId",
+    "/:reviewId", isLoggedIn, isReviewOwner,
     wrapAsync(async (req, res) => {
         let { id, reviewId } = req.params;
         await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
